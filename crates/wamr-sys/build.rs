@@ -138,7 +138,8 @@ fn setup_config(
         .define("WAMR_BUILD_CUSTOM_NAME_SECTION", &enable_name_section)
         .define("WAMR_BUILD_LOAD_CUSTOM_SECTION", &enable_custom_section)
         .define("WAMR_BUILD_ALLOC_WITH_USAGE", "1")
-        .define("WAMR_BUILD_ALLOC_WITH_USER_DATA", "1");
+        .define("WAMR_BUILD_ALLOC_WITH_USER_DATA", "1")
+        .define("WAMR_BUILD_GC", "1");
 
     // always assume non-empty strings for these environment variables
 
