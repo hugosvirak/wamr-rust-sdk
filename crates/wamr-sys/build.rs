@@ -109,13 +109,11 @@ fn link_llvm_libraries(llvm_cfg_path: &String, enable_llvm_jit: &String) {
     }
 }
 
+/// WARNING THIS IS FOR NON ESP32
 fn setup_config(
     wamr_root: &PathBuf,
     feature_flags: (String, String, String, String, String, String),
 ) -> Config {
-    panic!();
-
-
     let (
         enable_custom_section,
         enable_dump_call_stack,
@@ -226,7 +224,6 @@ fn main() {
     println!("cargo:rerun-if-env-changed=LLVM_LIB_CFG_PATH");
     println!("cargo:rerun-if-env-changed=WAMR_BH_VPRINTF");
 
-    panic!();
     let wamr_root = env::current_dir().unwrap();
     let wamr_root = wamr_root.join("wasm-micro-runtime");
     assert!(wamr_root.exists());
