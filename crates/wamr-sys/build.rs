@@ -113,6 +113,9 @@ fn setup_config(
     wamr_root: &PathBuf,
     feature_flags: (String, String, String, String, String, String),
 ) -> Config {
+    panic!();
+
+
     let (
         enable_custom_section,
         enable_dump_call_stack,
