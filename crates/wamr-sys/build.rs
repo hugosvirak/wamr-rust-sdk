@@ -226,6 +226,7 @@ fn main() {
     println!("cargo:rerun-if-env-changed=LLVM_LIB_CFG_PATH");
     println!("cargo:rerun-if-env-changed=WAMR_BH_VPRINTF");
 
+    panic!();
     let wamr_root = env::current_dir().unwrap();
     let wamr_root = wamr_root.join("wasm-micro-runtime");
     assert!(wamr_root.exists());
