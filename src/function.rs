@@ -138,7 +138,7 @@ impl Function {
                 let exception_c = wasm_runtime_get_exception(self.instance.get_inner_instance());
                 let error_info = ExecError {
                     message: exception_to_string(exception_c),
-                    exit_code: wasm_runtime_get_wasi_exit_code(self.instance.get_inner_instance()),
+                    exit_code: 0 // wasm_runtime_get_wasi_exit_code(self.instance.get_inner_instance()),
                 };
                 return Err(RuntimeError::ExecutionError(error_info));
             }
