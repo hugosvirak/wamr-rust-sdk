@@ -109,6 +109,7 @@ fn link_llvm_libraries(llvm_cfg_path: &String, enable_llvm_jit: &String) {
     }
 }
 
+/// WARNING THIS IS FOR NON ESP32
 fn setup_config(
     wamr_root: &PathBuf,
     feature_flags: (String, String, String, String, String, String),
@@ -125,7 +126,7 @@ fn setup_config(
     let mut cfg = Config::new(wamr_root);
     cfg.define("WAMR_BUILD_AOT", "1")
         .define("WAMR_BUILD_INTERP", "1")
-        .define("WAMR_BUILD_FAST_INTERP", "1")
+        .define("WAMR_BUILD_FAST_INTERP", "0")
         .define("WAMR_BUILD_JIT", &enable_llvm_jit)
         .define("WAMR_BUILD_BULK_MEMORY", "1")
         .define("WAMR_BUILD_REF_TYPES", "1")
@@ -138,7 +139,8 @@ fn setup_config(
         .define("WAMR_BUILD_CUSTOM_NAME_SECTION", &enable_name_section)
         .define("WAMR_BUILD_LOAD_CUSTOM_SECTION", &enable_custom_section)
         .define("WAMR_BUILD_ALLOC_WITH_USAGE", "1")
-        .define("WAMR_BUILD_ALLOC_WITH_USER_DATA", "1");
+        .define("WAMR_BUILD_ALLOC_WITH_USER_DATA", "1")
+        .define("WAMR_BUILD_GC", "1");
 
     // always assume non-empty strings for these environment variables
 
