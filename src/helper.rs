@@ -18,6 +18,9 @@ pub fn error_buf_to_string(&error_buf: &[c_char; DEFAULT_ERROR_BUF_SIZE]) -> Str
 }
 
 pub fn cstr_to_string(raw_cstr: *const c_char) -> String {
+    if raw_cstr.is_null() {
+        return String::from("<null>");
+    }
     let cstr = unsafe { CStr::from_ptr(raw_cstr) };
     String::from_utf8_lossy(cstr.to_bytes()).to_string()
 }
